@@ -10,11 +10,13 @@ export const profile = {
   location: "Dhaka, Bangladesh",
   tz: "UTC+6",
   intro:
-    "I build web apps with Next.js, Node.js and MongoDB or PostgreSQL. Passionate about scalable architecture, performance, and teamwork. I'm now looking for a remote frontend or full-stack role.",
+    "I build full-stack web apps with Next.js, TypeScript, Node.js and PostgreSQL, from responsive interfaces to APIs, authentication and tests. I'm looking for a remote full-stack or frontend role.",
   github: "https://github.com/webafsanakeya",
   linkedin: "https://www.linkedin.com/in/web-afsana-noor-keya-",
   // Optional: shown in Contact and Footer when filled in, hidden when "". Example: "you@gmail.com"
-  email: "",
+  email: "webafsanakeya@gmail.com",
+  // Resume PDF saved in /public. Shown as the "Download CV" button in the hero.
+  cv: "/Afsana_Noor_Keya_Resume.pdf",
   siteUrl: "https://keya-portfolio-chi.vercel.app",
 };
 
@@ -34,12 +36,19 @@ export const nav = {
 };
 
 export const stats = [
-  { value: "80", label: "students placed" },
-  { value: "100+", label: "final interviews" },
-  { value: "200+", label: "students supported" },
+  { value: "82", label: "placements supported" },
+  { value: "180", label: "final interviews" },
+  { value: "300", label: "students mentored" },
 ];
 
-export const coreTech = ["React", "Next.js", "Node.js", "Express.js", "MongoDB", "PostgreSQL"];
+export const coreTech = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "PostgreSQL",
+  "MongoDB",
+];
 
 export type Experience = {
   abbr: string;
@@ -53,17 +62,26 @@ export const experience: Experience[] = [
   {
     abbr: "PH",
     title: "Talent Development Executive",
-    org: "Programming Hero",
-    date: "Jan 2026 – Oct 2026",
+    org: "Programming Hero, remote",
+    date: "Jan 2026 – Nov 2026",
     bullets: [
-      "Conduct technical mock interviews, code assessments, and Resume/LinkedIn/GitHub/portfolio reviews for job-ready developer students.",
-      "Mentor 200+ students across 50+ career-readiness sessions,  providing personalized guidance on job searching, applications and interviews.",
-      "Supported student job placements through interview coordination, employer outreach, and career support, contributing to 80+ successful placement to date.",
+      "Ran technical mock interviews, code assessments, and resume, LinkedIn, GitHub and portfolio reviews for frontend and full-stack students.",
+      "Mentored 300 students across 50+ career-readiness sessions; 180 reached final interviews.",
+      "Supported placements through interview coordination and employer outreach, contributing to 82 placements.",
+    ],
+  },
+  {
+    abbr: "DW",
+    title: "Contract Web Developer",
+    org: "Digiwinners, remote",
+    date: "Nov 2025 – Jan 2026",
+    bullets: [
+      "Developed a production-ready client web application using Next.js and Supabase.",
     ],
   },
   {
     abbr: "WN",
-    title: "Frontend Intern",
+    title: "Junior Frontend Developer Intern",
     org: "WebNex IT, remote",
     date: "Sep 2025 – Dec 2025",
     bullets: [
@@ -90,11 +108,47 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "LMS Platform",
+    kind: "Next.js · Full-stack",
+    image: "/projects/lms.png",
+    text: "A full-stack course platform with student, instructor and admin roles: JWT authentication, role-based access, PostgreSQL with Prisma, Markdown lessons, and Playwright end-to-end tests in GitHub Actions CI.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Prisma",
+      "Playwright",
+    ],
+    art: "from-[#312e81] to-[#164e63]",
+    highlights: [
+      "Student, instructor and admin roles. Instructors create, edit and delete their own courses and lessons; students enroll and track progress.",
+      "Secure auth: JWT in an httpOnly cookie, bcrypt-hashed passwords, Zod validation, and clear 401, 403 and 404 responses with ownership checked inside each query.",
+      "Instructors write lessons in Markdown, rendered without raw HTML.",
+      "Responsive UI with loading skeletons and prefers-reduced-motion support.",
+      "Vitest unit tests and Playwright end-to-end tests run on every pull request with GitHub Actions.",
+    ],
+    links: [
+      {
+        label: "Live demo",
+        href: "https://lms-platform-mu-ten.vercel.app/",
+        main: true,
+      },
+      { label: "Code", href: "https://github.com/webafsanakeya/lms-platform" },
+    ],
+  },
+  {
     title: "Crafting Renovation",
     kind: "Next.js · CMS",
     image: "/projects/renovation.png",
     text: "A home renovation and carpentry site with an admin CMS. Version 2 added form validation, SEO structured data, a secure login and a stats dashboard. Lighthouse on mobile: 94, 100, 100, 100.",
-    tags: ["Next.js 16", "TypeScript", "MongoDB Atlas", "Tailwind", "shadcn/ui"],
+    tags: [
+      "Next.js 16",
+      "TypeScript",
+      "MongoDB Atlas",
+      "Tailwind",
+      "shadcn/ui",
+    ],
     art: "from-[#3b1d8f] to-[#0e7490]",
     highlights: [
       "Admin CMS to create, edit and delete projects and blog posts.",
@@ -104,8 +158,12 @@ export const projects: Project[] = [
       "Lighthouse on mobile (Slow 4G): 94 performance, 100 accessibility, 100 best practices, 100 SEO.",
     ],
     links: [
-      { label: "Live demo", href: "https://renovation-swart.vercel.app", main: true },
-      { label: "Code", href: "https://github.com/webafsanakeya/renovation-site" },
+      {
+        label: "Live demo",
+        href: "https://renovation-swart.vercel.app",
+        main: true,
+      },
+      { label: "Code", href: "https://github.com/webafsanakeya/renovation" },
     ],
   },
   {
@@ -122,7 +180,14 @@ export const projects: Project[] = [
       "Deployed on Vercel, Render and Neon, and published on GitHub.",
       "Built in June 2026 as a technical assignment for AIVOA.AI.",
     ],
-    links: [{ label: "GitHub profile", href: "https://github.com/webafsanakeya", main: true }],
+    links: [
+      {
+        label: "Live demo",
+        href: "https://aivoa-crm-hcp.vercel.app/dashboard",
+        main: true,
+      },
+      { label: "Code", href: "https://github.com/webafsanakeya/aivoa-crm-hcp" },
+    ],
   },
   {
     title: "QuickChat",
@@ -137,9 +202,19 @@ export const projects: Project[] = [
       "Separate frontend and backend repositories.",
     ],
     links: [
-      { label: "Live demo", href: "https://chat-app-frontend-delta-seven.vercel.app/login", main: true },
-      { label: "Frontend", href: "https://github.com/webafsanakeya/chat-app-frontend" },
-      { label: "Backend", href: "https://github.com/webafsanakeya/chat-app-backend" },
+      {
+        label: "Live demo",
+        href: "https://chat-app-frontend-delta-seven.vercel.app/login",
+        main: true,
+      },
+      {
+        label: "Frontend",
+        href: "https://github.com/webafsanakeya/chat-app-frontend",
+      },
+      {
+        label: "Backend",
+        href: "https://github.com/webafsanakeya/chat-app-backend",
+      },
     ],
   },
   {
@@ -155,7 +230,11 @@ export const projects: Project[] = [
       "Deployed on Vercel with the source on GitHub.",
     ],
     links: [
-      { label: "Live demo", href: "https://perfume-omega-seven.vercel.app", main: true },
+      {
+        label: "Live demo",
+        href: "https://perfume-omega-seven.vercel.app",
+        main: true,
+      },
       { label: "Code", href: "https://github.com/webafsanakeya/perfume" },
     ],
   },
@@ -172,24 +251,20 @@ export const projects: Project[] = [
       "Separate frontend and server repositories, deployed on Netlify.",
     ],
     links: [
-      { label: "Live demo", href: "https://findlost-app.netlify.app", main: true },
-      { label: "Frontend", href: "https://github.com/webafsanakeya/findLost-app" },
-      { label: "Server", href: "https://github.com/webafsanakeya/findLost-app-server" },
+      {
+        label: "Live demo",
+        href: "https://findlost-app.netlify.app",
+        main: true,
+      },
+      {
+        label: "Frontend",
+        href: "https://github.com/webafsanakeya/findLost-app",
+      },
+      {
+        label: "Server",
+        href: "https://github.com/webafsanakeya/findLost-app-server",
+      },
     ],
-  },
-  {
-    title: "Course platform (LMS)",
-    kind: "In progress",
-    status: "Building next",
-    text: "Student, instructor and admin roles, with course creation and enrollment. It starts with Postgres, Prisma and role-based auth.",
-    tags: ["Next.js", "PostgreSQL", "Prisma", "Supabase"],
-    art: "from-[#312e81] to-[#164e63]",
-    highlights: [
-      "Three roles: student, instructor and admin.",
-      "Course creation by instructors and enrollment by students.",
-      "Starts with Postgres on Supabase, Prisma and role-based authentication.",
-    ],
-    links: [],
   },
 ];
 
@@ -253,6 +328,11 @@ export const certifications: Certification[] = [
     image: "/projects/certificates/programming-hero.png",
   },
   {
+    title: "AWS Cloud Practitioner Essentials",
+    text: "Course completion certificate from AWS, November 2026.",
+    image: "/projects/certificates/aws-cloud-practitioner-essentials.png",
+  },
+  {
     title: "Responsive Web Design",
     text: "Certificate of Achievement from CodersTrust, completed Dec 2022 – May 2023.",
     image: "/projects/certificates/responsive-web-design.png",
@@ -270,9 +350,9 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
-    num: "80",
-    title: "Student placements",
-    text: "Out of 200 students at Programming Hero, 80 have been placed in jobs, and more than 100 reached final interviews.",
+    num: "82",
+    title: "Placements supported",
+    text: "At Programming Hero I mentored 300 students, 180 reached final interviews, and I contributed to 82 placements.",
   },
   {
     gauges: [94, 100, 100, 100],
